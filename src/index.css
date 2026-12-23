@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --border-color: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --accent-primary: #10B981;
+  --accent-warning: #F59E0B;
+  --accent-danger: #F43F5E;
+}
+
+:root.dark {
+  --bg-base: #0B1120;
+  --bg-surface: #111827;
+  --border-color: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-primary: #34D399;
+  --accent-warning: #FBBF24;
+  --accent-danger: #FB7185;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+/* Smooth interactive micro-animations (respecting reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-check-pop {
+    animation: checkPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .animate-card-enter {
+    animation: cardEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-confetti {
+    animation: confettiBurst 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 2.4s ease-in-out infinite;
+  }
+  .transition-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .transition-accordion[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+  .transition-accordion[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(0.4) rotate(var(--rot, 180deg));
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
