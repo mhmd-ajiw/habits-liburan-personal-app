@@ -1,0 +1,45 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        emerald: '#10B981',
+        'emerald-deep': '#047857',
+        'on-emerald-deep': '#FFFFFF',
+        amber: '#F59E0B',
+        coral: '#F43F5E',
+        'light-bg': '#F8FAFC',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F1F5F9',
+        'light-border': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-muted': '#64748B',
+        'light-emerald-tint': '#ECFDF5',
+        'light-on-emerald-tint': '#065F46',
+        'light-amber-tint': '#FFFBEB',
+        'light-amber-border': '#FDE68A',
+        'light-on-amber-tint': '#92400E',
+        'dark-bg': '#0B1120',
+        'dark-surface': '#111827',
+        'dark-surface-subtle': '#1E293B',
+        'dark-border': '#1E293B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-emerald-tint': '#064E3B',
+        'dark-on-emerald-tint': '#6EE7B7',
+        'dark-amber-tint': '#271B06',
+        'dark-amber-border': '#78350F',
+        'dark-on-amber-tint': '#FCD34D',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'Arial', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '14px',
+      },
+    },
+  },
+  plugins: [],
+};
