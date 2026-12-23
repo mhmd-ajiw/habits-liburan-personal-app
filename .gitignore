@@ -1,0 +1,7 @@
+# File dependensi & hasil build
+node_modules/
+dist/
+
+# File bahan (not usefull)
+PRD.md
+design-ref/
